@@ -1115,7 +1115,7 @@ function medMusic(on){
   if(MED.mus==='none'||typeof MUS==='undefined'||!MUS[MED.mus])return;
   try{
     ensureAudio();var k=MED.mus;
-    function go(b){if(!MED.on||MUSN)return;var s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.55,ac.currentTime+3);s.connect(g);g.connect(ac.destination);s.start();MUSN={s:s,g:g}}
+    function go(b){if(!MED.on||MUSN)return;var s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;var lp=loopPts(b);s.loopStart=lp[0];s.loopEnd=lp[1];g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.55,ac.currentTime+3);s.connect(g);g.connect(ac.destination);s.start(0,lp[0]);MUSN={s:s,g:g}}
     if(MUSB[k]){go(MUSB[k]);return}
     fetchBuf(MUS[k],function(b){MUSB[k]=b;go(b)})
   }catch(e){}
